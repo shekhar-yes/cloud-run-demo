@@ -1,4 +1,4 @@
-```yaml
+
 name: Build and Deploy Flask App to GKE
 
 on:
@@ -89,4 +89,3 @@ jobs:
 
           echo "Checking Services..."
           kubectl get services
-```
