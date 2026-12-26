@@ -10,7 +10,7 @@ on:
 env:
   PROJECT_ID: k8s-oct26
   REGION: asia-south1
-  AR_REPOSITORY: flask-repo
+  AR_REPOSITORY: flask-app
   IMAGE_NAME: flask-app
   SERVICE_NAME: flask-app
   DEPLOY_SA: github-action@k8s-oct26.iam.gserviceaccount.com
