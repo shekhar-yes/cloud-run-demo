@@ -1,4 +1,4 @@
-
+```yaml
 name: Build and Deploy Flask App to GKE
 
 on:
@@ -14,7 +14,7 @@ env:
   IMAGE_NAME: flask-app
 
   GKE_CLUSTER: dev
-  GKE_LOCATION: asia-south1
+  GKE_LOCATION: asia-south1-b
 
   DEPLOY_SA: github-action@k8s-oct26.iam.gserviceaccount.com
 
@@ -63,7 +63,7 @@ jobs:
       - name: Get GKE cluster credentials
         run: |
           gcloud container clusters get-credentials "$GKE_CLUSTER" \
-            --region="$GKE_LOCATION" \
+            --zone="$GKE_LOCATION" \
             --project="$PROJECT_ID"
 
       - name: Deploy application to GKE
@@ -81,6 +81,12 @@ jobs:
 
       - name: Verify deployment
         run: |
-          kubectl get deployments
-          kubectl get pods
+          echo "Checking Deployment..."
+          kubectl get deployments -o wide
+
+          echo "Checking Pods..."
+          kubectl get pods -o wide
+
+          echo "Checking Services..."
           kubectl get services
+```
