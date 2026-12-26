@@ -14,7 +14,7 @@ env:
   IMAGE_NAME: flask-app
   SERVICE_NAME: flask-app
   DEPLOY_SA: github-action@k8s-oct26.iam.gserviceaccount.com
-  RUNTIME_SA: flask-runtime@k8s-oct26.iam.gserviceaccount.com
+  RUNTIME_SA: github-action@k8s-oct26.iam.gserviceaccount.com
   WIF_PROVIDER: projects/492136159530/locations/global/workloadIdentityPools/github-pool/providers/github-provider
 
 jobs:
